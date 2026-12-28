@@ -11,6 +11,7 @@
 | [example.yaml](example.yaml) | 覆写示例 | 历史参考文件，使用前需自行检查和调整 |
 | [Clash.yaml](Clash.yaml) | Clash / Mihomo 配置参考 | 含 Sub-Store 代理集合示例，需替换订阅地址并检查本机参数 |
 | [adobe.txt](adobe.txt) | 域名拦截规则 | YAML `payload` 格式，包含 Adobe 与 Parallels 域名 |
+| [linuxdo.yaml](linuxdo.yaml) | LINUX DO 域名规则集 | 覆盖 `linux.do`、`ldstatic.com` 及其子域名，使用 `behavior: domain` |
 | [BlockList](BlockList) | uBlacklist 规则 | 用于过滤搜索结果 |
 | [李跳跳](%E6%9D%8E%E8%B7%B3%E8%B7%B3) | 李跳跳规则 | 按对应应用的导入方式使用 |
 | [test_channels.m3u](test_channels.m3u) | IPTV 播放列表 | 频道可用性未知，使用前自行测试 |
@@ -64,6 +65,34 @@
 7. `gfw`、`tld-not-cn` 进入“选择代理”，未匹配流量最终也进入“选择代理”。
 
 `gfw`、`tld-not-cn` 位于国内直连规则之后，保留前面的直连优先级。由于它们与最终兜底使用相同出口，当前主要用于明确规则匹配来源。
+
+### LINUX DO 独立分流（可选）
+
+[下载规则集](https://raw.githubusercontent.com/Timor88/Config-files/main/linuxdo.yaml) · [上游域名清单](https://github.com/v2fly/domain-list-community/blob/master/data/linuxdo)
+
+要为论坛、登录、静态资源和实时消息单独选节点，请将下面三项分别加入 `config-mihomo.yaml` 已有的同名区块。将分流规则放在 `RULE-SET,AIProxy,AI服务` 之前，保留其余规则和分组。
+
+```yaml
+proxy-groups:
+  - name: LINUX DO
+    type: select
+    proxies: [选择代理]
+    include-all: true
+
+rule-providers:
+  linuxdo:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Timor88/Config-files/main/linuxdo.yaml
+    path: ./ruleset/linuxdo.yaml
+    interval: 86400
+
+rules:
+  - RULE-SET,linuxdo,LINUX DO
+```
+
+保存后，在「LINUX DO」组中选择具体节点即可固定出口。选择「选择代理」可跟随常规出口。
 
 ### AI 规则源
 
