@@ -13,6 +13,13 @@ proxy-groups:
       - 美国自动
       - 香港自动
 
+  # Linux DO 可单独固定节点，默认跟随常规出口。
+  - name: Linux DO
+    type: select
+    proxies:
+      - 选择代理
+    include-all: true
+
   # 地区组：每 5 分钟测速，延迟差超过 50ms 才考虑切换。
   # 没有匹配节点时拒绝连接，避免意外直连。
   - name: 新加坡自动
@@ -60,6 +67,15 @@ proxy-groups:
       - 新加坡自动
 
 rule-providers:
+  linuxdo:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Timor88/Config-files/main/linuxdo.yaml
+    proxy: 选择代理
+    path: ./ruleset/linuxdo.yaml
+    interval: 86400
+
   AIProxy:
     type: http
     behavior: classical
@@ -174,6 +190,7 @@ rules:
   - RULE-SET,reject,REJECT
   - RULE-SET,icloud,DIRECT
   - RULE-SET,apple,DIRECT
+  - RULE-SET,linuxdo,Linux DO
   # VPSDance AI 规则（包含域名、进程及 IP/ASN），先于通用分流。
   - RULE-SET,AIProxy,AI服务
   - RULE-SET,google,选择代理
