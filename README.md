@@ -11,7 +11,7 @@
 | [example.yaml](example.yaml) | 覆写示例 | 历史参考文件，使用前需自行检查和调整 |
 | [Clash.yaml](Clash.yaml) | Clash / Mihomo 配置参考 | 含 Sub-Store 代理集合示例，需替换订阅地址并检查本机参数 |
 | [adobe.txt](adobe.txt) | 域名拦截规则 | YAML `payload` 格式，包含 Adobe 与 Parallels 域名 |
-| [linuxdo.yaml](linuxdo.yaml) | LINUX DO 域名规则集 | 覆盖 `linux.do`、`ldstatic.com` 及其子域名，使用 `behavior: domain` |
+| [linuxdo.yaml](linuxdo.yaml) | LINUX DO 域名规则集 | 覆盖论坛、静态资源及 LDStatus Pro 专用域名，使用 `behavior: domain` |
 | [BlockList](BlockList) | uBlacklist 规则 | 用于过滤搜索结果 |
 | [李跳跳](%E6%9D%8E%E8%B7%B3%E8%B7%B3) | 李跳跳规则 | 按对应应用的导入方式使用 |
 | [test_channels.m3u](test_channels.m3u) | IPTV 播放列表 | 频道可用性未知，使用前自行测试 |
@@ -60,7 +60,7 @@
 1. 应用直连规则与两个历史面板域名直连。
 2. Adobe / Parallels 域名拦截、私有域名直连及广告拦截。
 3. iCloud、Apple 规则直连。
-4. `linux.do`、`ldstatic.com` 及其子域名进入“Linux DO”。
+4. `linuxdo` 规则集中的论坛和 LDStatus Pro 域名进入“Linux DO”。
 5. AI 规则进入“AI服务”。
 6. Google 与通用代理规则进入“选择代理”。
 7. 通用直连规则、局域网与国内 IP 直连，Telegram IP 走代理。
@@ -72,7 +72,9 @@
 
 [下载规则集](https://raw.githubusercontent.com/Timor88/Config-files/main/linuxdo.yaml) · [上游域名清单](https://github.com/v2fly/domain-list-community/blob/master/data/linuxdo)
 
-`config-mihomo.yaml` 已接入 `linuxdo` 规则集，每 24 小时通过“选择代理”更新一次。论坛、登录、静态资源和实时消息共用“Linux DO”策略组。
+`config-mihomo.yaml` 已接入 `linuxdo` 规则集，每 24 小时通过“选择代理”更新一次。论坛、登录、静态资源、实时消息和 LDStatus Pro 专用服务共用“Linux DO”策略组。
+
+规则覆盖 `linux.do`、`ldstatic.com`、`ldcstore.com`、`ldspro.qzz.io` 及其子域名，并精确匹配图标主机 `img.ldstore.cc.cd`。信任等级页 `connect.linux.do` 已包含在论坛域名规则内。
 
 在代理页打开“Linux DO”，选择具体节点即可固定出口。选回“选择代理”即可恢复跟随常规出口。验证时，在连接页查看 `linux.do` 或 `ping.ldstatic.com` 的新连接，确认命中 `linuxdo` 规则集。
 
